@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Handywork Privacy Policy</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { max-width: 68ch; margin: 0 auto; padding: 40px 20px 80px; font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1a1c22; background: #fff; }
+  a { color: #2a62c9; }
+  @media (prefers-color-scheme: dark) { body { color: #e8eaf0; background: #0d0e12; } a { color: #7aa7ff; } }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 28px 0 6px; }
+  p { margin: 8px 0; }
+  ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  .top { font-size: 14px; margin-bottom: 24px; }
+</style>
+</head>
+<body>
+<p class="top"><a href="../">Handywork</a></p>
+<h1>Handywork Privacy Policy</h1>
+<p>Effective date: 14 December 2026</p>
+<p>Handywork is a Chrome extension made by Emmanuel Shola. You write to it from a chat app (Telegram today), and an AI model works for you in your own Chrome on your laptop: it opens pages, reads them, clicks and types. It remembers your conversation with it, so you can continue the next day. This policy says what leaves your laptop, where it goes, what is kept and for how long, and what Handywork never does.</p>
+
+<h2>What leaves your laptop, and only while it works for you</h2>
+<p>Handywork is silent until you write to it. While it works on what you asked, these things are sent from your laptop to the Handywork server, for the pages the agent works on:</p>
+<ul>
+  <li>The text of the page, as a list of its headings, links, buttons and fields. What you typed into form fields is left out.</li>
+  <li>A picture of the visible part of the page, when the model asks for one, when the page has almost no text to read, or before a button that pays, sends or deletes is pressed.</li>
+  <li>The address and the title of the page. Parts of an address that look like a key or a token are hidden on your laptop before it is sent.</li>
+  <li>When the work is about your open tabs: the title and address of each open tab that holds a web page, with the same hiding.</li>
+  <li>When the work is about an error: the page's console messages, and a list of the requests the page made (method, address and status). Request headers and bodies are never read, so cookies and sign-in tokens in headers never leave your laptop.</li>
+</ul>
+<p>The hiding works by pattern. A page can still show or print a short secret in plain words, and no pattern can know that. Do not ask for work on a page that shows something you could not accept being sent.</p>
+
+<h2>Where it goes</h2>
+<ul>
+  <li>The Handywork server, which runs on Cloudflare. Data travels encrypted (HTTPS and secure WebSocket). Cloudflare encrypts what it stores (AES-256). The list of accounts is stored in Western Europe. Your own storage area is created in a Cloudflare data centre near the place where you first connected, and it stays there.</li>
+  <li>Your own chat in the chat app. When Handywork asks you whether it may press a button that pays, sends or deletes, it sends that question to your chat together with a picture of the page, so that you can see what the button will act on. The chat app keeps that picture as it keeps any message in your chat.</li>
+  <li>Anthropic's Claude API, which is the AI model. Your messages, the summary and the notes described below, and the page text and pictures above are sent to it so it can choose the next step. Anthropic's own pages say that it does not use API inputs and outputs to train its models by default, that it deletes them within 30 days, and that content flagged for breaking its usage policy can be kept for up to 2 years. Sources read on 2026-12-14: <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data</a> and <a href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training">https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training</a></li>
+  <li>Your chat app, for the questions the agent asks you and its answers. Those messages are then kept by the chat app under its own terms.</li>
+</ul>
+
+<h2>What the server remembers, until you erase it</h2>
+<p>Handywork has a memory, so that it is not a bot that forgets you. It has four parts:</p>
+<ul>
+  <li>Your conversation: what you wrote and what the agent answered. Only the recent part is kept word for word.</li>
+  <li>A summary: when the conversation grows long, the older part is replaced by a short summary. The summary is written only from what you and the agent said. Page text is never put into it.</li>
+  <li>The sites you chose: the names of the sites where the agent may work without asking first.</li>
+  <li>Notes: short notes the agent writes about what mattered, such as what it did, on which page, what it found and what is still open. A note can hold a fact from a page where you are signed in, such as an amount or a date. A note that looks like it holds a password, a card number or a one-time code is refused. There are at most 200 notes.</li>
+</ul>
+<p>These four stay until you erase them. Send /memory to read the notes and delete one. Send /forget to erase the conversation, the summary and every note. Once a month, if you wrote to Handywork in that month, it sends one short reminder that says how many notes it holds and how to erase them.</p>
+
+<h2>What the server keeps for a short time</h2>
+<ul>
+  <li>While a piece of work is going on: the page text and pictures, and the model's steps. All of it is deleted when that work ends or is stopped. Whole pages and pictures are never kept after that. Work that waits for your answer keeps its material until you answer or say stop.</li>
+  <li>A record of what the agent did: for each step that changed something, the kind of step, the site's name, and the name of the button or field. It never holds page text, a full address, or what was typed. Each line is deleted after 30 days. Send /record in the chat to read it.</li>
+  <li>How much of your allowance you used in the current 6 hours. It is stored under a hash of your chat's id and deleted after 2 days. Send /usage to see it as a share.</li>
+  <li>Short-lived counters that stop repeated tries, deleted within 2 days.</li>
+</ul>
+
+<h2>What else the server holds</h2>
+<ul>
+  <li>Your chat's id, so the server can answer you. It is kept only in your own storage area on the server, and a hash of it is kept in the list of accounts.</li>
+  <li>One address where Chrome on your laptop can be told that there is work to do. That signal is empty: it carries no text.</li>
+  <li>A hash of a token that lets your laptop connect.</li>
+  <li>Your choice on keeping the laptop awake.</li>
+  <li>No password, no cookie and no payment detail is ever stored, because none is ever read.</li>
+</ul>
+
+<h2>What is stored on your laptop</h2>
+<ul>
+  <li>A token that lets this laptop connect, and the name of the chat that controls it.</li>
+  <li>Which version of the notice in the popup you agreed to.</li>
+  <li>While it works, in memory only: which tabs the agent opened, which one it is in, and which items it read there.</li>
+</ul>
+
+<h2>What Handywork never does</h2>
+<ul>
+  <li>It never acts unless you asked in your chat, and it never reads a page when it is not working for you. Each time it starts, the browser shows the notice "Handywork started working in this browser".</li>
+  <li>It never keeps a whole page or a picture of one after the work on it ends.</li>
+  <li>It never types into a password field, a card field or a one-time-code field, and it does not type at all on the pages of payment companies.</li>
+  <li>It never downloads a file, never uploads a file, and never accepts a pop-up dialog from a page.</li>
+  <li>It never signs in for you. When a site needs a password, you sign in on the laptop yourself.</li>
+  <li>It has no advertising, no analytics and no tracking, and it sells nothing to anyone.</li>
+  <li>No person at Handywork reads your conversation, your notes or your pages. The only exceptions are the ones the Chrome Web Store rules allow: you ask for it, the law requires it, or it is needed to look into abuse or a security problem.</li>
+</ul>
+
+<h2>Questions before risky steps</h2>
+<p>The agent works without asking on a site you chose. You choose a site by naming it ("open github" names github.com), by typing its address, or by answering yes when the agent asks about it. Handywork keeps the list of sites you chose until you remove one or erase everything. Send /memory to see the list, and /forget with a site's name to remove it.</p>
+<p>It still asks you in the chat, in plain words, in these cases:</p>
+<ul>
+  <li>Before it opens an address that carries extra details (a query, sign-in details, or a very long path) to a site you did not choose. A plain address on any site needs no question, and neither do search engines (Google, Bing, DuckDuckGo). It never downloads a file: the browser refuses every download while it works.</li>
+  <li>Before it types on a site you did not choose. It may follow a link to such a site and read it, as any search needs, but it types there only after your yes.</li>
+  <li>Before it presses a button whose name says it pays, buys, sends, deletes, publishes or gives access. It is asked once for each such button in a piece of work, on every site, and the page is looked at again before each press. A link with such a name only opens a page, so it is not asked about.</li>
+  <li>Before it works in one of your own open tabs, when that tab is on a site you did not choose.</li>
+</ul>
+<p>You answer in your own words. Only a clear yes runs the step. Anything else is taken as "not this step", and the agent follows what you wrote instead.</p>
+<p>These questions protect you from a page that tries to trick the model. They work by the name of the control, so a control that does harm under a mild name, such as "Continue" on a payment page, is not caught. They also do not protect you from a person who holds your unlocked phone: whoever can write in your chat can ask for work, read the notes and answer yes. Lock your phone, and send /unpair from any device if you lose your laptop.</p>
+<p>While it works, the chat shows one short line that says what it is doing, such as "Opening github.com" or "Reading github.com". The line uses fixed words and the site's name only, and it changes at most once every 15 seconds.</p>
+<p>When the chat app is too busy to take a message, the message waits in your own storage area on the server and is sent again. It waits for at most 1 hour and is then deleted.</p>
+
+<h2>Your choices</h2>
+<ul>
+  <li>Stop: send "stop" in the chat, press Stop in the extension, or cancel Chrome's "is debugging this browser" bar. Each one stops the work at once. Your conversation and notes stay.</li>
+  <li>Erase the memory: /forget, as described above, or "Erase what it remembers" in the Handywork popup. A connected browser stays connected. A browser you disconnected from its own popup can still erase from that popup.</li>
+  <li>See which browsers were connected: "Connection history" in the Handywork popup. The server keeps the last 20 connections: a short name such as "Chrome on Mac", when it connected, and when and how that ended. This list is deleted with your account.</li>
+  <li>Keep awake: on while it works, until you turn it off. Change it with /awake off or /awake on.</li>
+  <li>Disconnect: send /unpair in the chat, or press "Disconnect" in the Handywork popup. The browser stops taking work at once. Disconnecting does not erase what Handywork remembered, so you can connect again and continue.</li>
+  <li>Delete everything: disconnect and erase the memory, in either order. When no browser is connected and nothing is remembered, the server deletes your account, your chat's id, the record of what the agent did, and everything else it kept about you, at once. One thing stays until it expires by itself: how much of your allowance you used, under the hash of your chat's id, so that deleting and joining again does not reset it.</li>
+</ul>
+
+<h2>Limits you should know</h2>
+<ul>
+  <li>The model can make mistakes, and it can be misled by what a page says. The questions above are the safety net, so read each one before you answer.</li>
+  <li>The agent decides what is worth a note, and it can note too much or too little. /memory shows you what it kept, and you can delete any note.</li>
+  <li>Handywork cannot wake a laptop that is asleep or closed.</li>
+</ul>
+
+<h2>Who may use it, and how to reach us</h2>
+<p>Handywork is for people who are 18 or older.</p>
+<p>Questions about this policy or about your data go to <a href="mailto:emmanuel.shola00@gmail.com">emmanuel.shola00@gmail.com</a>.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes in a way that matters, the extension will say so before the change applies.</p>
+
+<h2>Chrome Web Store rules</h2>
+<p>Handywork's use of information received from Chrome's APIs follows the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
+</body>
+</html>
