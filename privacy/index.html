@@ -27,7 +27,7 @@
 <p>Handywork is silent until you write to it. While it works on what you asked, these things are sent from your laptop to the Handywork server, for the pages the agent works on:</p>
 <ul>
   <li>The text of the page, as a list of its headings, links, buttons and fields. What you typed into form fields is left out.</li>
-  <li>A picture of the visible part of the page, when the model asks for one, when the page has almost no text to read, or before a button that pays, sends or deletes is pressed.</li>
+  <li>A picture of the visible part of the page, when the model asks for one, when the page has almost no text to read, or before a button that pays or deletes is pressed.</li>
   <li>The address and the title of the page. Parts of an address that look like a key or a token are hidden on your laptop before it is sent.</li>
   <li>When the work is about your open tabs: the title and address of each open tab that holds a web page, with the same hiding.</li>
   <li>When the work is about an error: the page's console messages, and a list of the requests the page made (method, address and status). Request headers and bodies are never read, so cookies and sign-in tokens in headers never leave your laptop.</li>
@@ -37,7 +37,7 @@
 <h2>Where it goes</h2>
 <ul>
   <li>The Handywork server, which runs on Cloudflare. Data travels encrypted (HTTPS and secure WebSocket). Cloudflare encrypts what it stores (AES-256). The list of accounts is stored in Western Europe. Your own storage area is created in a Cloudflare data centre near the place where you first connected, and it stays there.</li>
-  <li>Your own chat in the chat app. When Handywork asks you whether it may press a button that pays, sends or deletes, it sends that question to your chat together with a picture of the page, so that you can see what the button will act on. The chat app keeps that picture as it keeps any message in your chat.</li>
+  <li>Your own chat in the chat app. When Handywork asks you whether it may press a button that pays or deletes, it sends that question to your chat together with a picture of the page, so that you can see what the button will act on. The chat app keeps that picture as it keeps any message in your chat.</li>
   <li>Anthropic's Claude API, which is the AI model. Your messages, the summary and the notes described below, and the page text and pictures above are sent to it so it can choose the next step. Anthropic's own pages say that it does not use API inputs and outputs to train its models by default, that it deletes them within 30 days, and that content flagged for breaking its usage policy can be kept for up to 2 years. Sources read on 2026-12-14: <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data</a> and <a href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training">https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training</a></li>
   <li>Your chat app, for the questions the agent asks you and its answers. Those messages are then kept by the chat app under its own terms.</li>
 </ul>
@@ -93,7 +93,7 @@
 <ul>
   <li>Before it opens an address that carries extra details (a query, sign-in details, or a very long path) to a site you did not choose. A plain address on any site needs no question, and neither do search engines (Google, Bing, DuckDuckGo). It never downloads a file: the browser refuses every download while it works.</li>
   <li>Before it types on a site you did not choose. It may follow a link to such a site and read it, as any search needs, but it types there only after your yes.</li>
-  <li>Before it presses a button whose name says it pays, buys, sends, deletes, publishes or gives access. It is asked once for each such button in a piece of work, on every site, and the page is looked at again before each press. A link with such a name only opens a page, so it is not asked about.</li>
+  <li>Before it presses a button whose name says it pays, buys, transfers money or deletes. It is asked once for each such button in a piece of work, and the page is looked at again before each press. When you asked for that very step in your own words, such as "delete that file", on a site you chose, it is not asked again. A link with such a name only opens a page, so it is not asked about. Buttons that send, submit or publish are not asked about: the agent presses them when the work needs it.</li>
   <li>Before it works in one of your own open tabs, when that tab is on a site you did not choose.</li>
 </ul>
 <p>You answer in your own words. Only a clear yes runs the step. Anything else is taken as "not this step", and the agent follows what you wrote instead.</p>
