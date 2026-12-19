@@ -20,7 +20,7 @@
 <body>
 <p class="top"><a href="../">Handywork</a></p>
 <h1>Handywork Privacy Policy</h1>
-<p>Effective date: 18 December 2026</p>
+<p>Effective date: 19 December 2026</p>
 <p>Handywork is a Chrome extension made by Emmanuel Shola. You write to it from a chat app (Telegram today), and an AI model works for you in your own Chrome on your laptop: it opens pages, reads them, clicks and types. It remembers your conversation with it, so you can continue the next day. This policy says what leaves your laptop, where it goes, what is kept and for how long, and what Handywork never does.</p>
 
 <h2>What leaves your laptop, and only while it works for you</h2>
@@ -29,9 +29,18 @@
   <li>The text of the page, as a list of its headings, links, buttons and fields. What you typed into form fields is left out.</li>
   <li>A picture of the visible part of the page, when the model asks for one, when the page has almost no text to read, or before a button that pays, deletes or submits is pressed.</li>
   <li>In a Google Sheet: the text of the cells of the tab that is open, when the work needs them. This can be the whole list, with rows that are not on your screen, up to 5,000 rows. Handywork gets this text from Google with your own sign-in, and only for the sheet that is open in the tab the agent works in.</li>
+  <li>A file that Handywork downloaded for you, only when you ask it to read that file or to send it to you in the chat. A file that is only downloaded stays in the Downloads folder of your laptop and is not sent anywhere. Only its name is sent.</li>
   <li>The address and the title of the page. Parts of an address that look like a key or a token are hidden on your laptop before it is sent.</li>
   <li>When the work is about your open tabs: the title and address of each open tab that holds a web page, with the same hiding.</li>
   <li>When the work is about an error: the page's console messages, and a list of the requests the page made (method, address and status). Request headers and bodies are never read, so cookies and sign-in tokens in headers never leave your laptop.</li>
+</ul>
+<p>Files on your laptop are out of reach unless you switch on "Allow access to file URLs" for Handywork in Chrome's extension settings. With that switch on, the agent can open a folder list, and the names in it are sent like page text. When it opens a file from your laptop in the tab, what that file shows is sent like any page. It can then give a file to a web page you are working on. That file goes from your laptop to that web page. It does not pass through the Handywork server.</p>
+
+<h2>What you send in the chat</h2>
+<ul>
+  <li>Your messages.</li>
+  <li>Files you send (photos, PDFs and other files). The chat app keeps them. The Handywork server fetches a file from the chat app when the work needs it. A photo, a PDF or a text file is sent to the AI model, so that it can read it. When you ask for a file to be attached on a website, your laptop gets it from the server and gives it to that page.</li>
+  <li>Voice notes. The server fetches the voice note from the chat app and sends it to a speech model that Cloudflare runs (Whisper, on Cloudflare Workers AI), which turns it into text. The text is then handled like a message you typed. The Handywork server does not keep the audio.</li>
 </ul>
 <p>The hiding works by pattern. A page can still show or print a short secret in plain words, and no pattern can know that. Do not ask for work on a page that shows something you could not accept being sent.</p>
 
@@ -44,22 +53,23 @@
 </ul>
 
 <h2>What the server remembers, until you erase it</h2>
-<p>Handywork has a memory, so that it is not a bot that forgets you. It has four parts:</p>
+<p>Handywork has a memory, so that it is not a bot that forgets you. It has five parts:</p>
 <ul>
   <li>Your conversation: what you wrote and what the agent answered. Only the recent part is kept word for word.</li>
   <li>A summary: when the conversation grows long, the older part is replaced by a short summary. The summary is written only from what you and the agent said. Page text is never put into it.</li>
   <li>The sites you chose: the names of the sites where the agent may work without asking first.</li>
+  <li>A list of the last 20 files of the conversation: for each one its number, name, kind and size, and the chat app's own id for it. The file itself is not kept here.</li>
   <li>Notes: short notes the agent writes about what mattered, such as what it did, on which page, what it found and what is still open. A note can hold a fact from a page where you are signed in, such as an amount or a date. A note that looks like it holds a password, a card number or a one-time code is refused. There are at most 200 notes.</li>
 </ul>
-<p>These four stay until you erase them. Send /memory to read the notes and delete one. Send /forget to erase the conversation, the summary and every note. Once a month, if you wrote to Handywork in that month, it sends one short reminder that says how many notes it holds and how to erase them.</p>
+<p>These five stay until you erase them. Send /memory to read the notes and delete one. Send /forget to erase the conversation, the summary, the list of files and every note. Once a month, if you wrote to Handywork in that month, it sends one short reminder that says how many notes it holds and how to erase them.</p>
 
 <h2>What the server keeps for a short time</h2>
 <ul>
-  <li>While a piece of work is going on: the page text, the cell text and pictures, and the model's steps. All of it is deleted when that work ends or is stopped. Whole pages and pictures are never kept after that. Work that waits for your answer keeps its material until you answer or say stop.</li>
+  <li>While a piece of work is going on: the page text, the cell text and pictures, the files the model reads, a file brought from your laptop, and the model's steps. All of it is deleted when that work ends or is stopped. Whole pages and pictures are never kept after that. Work that waits for your answer keeps its material until you answer or say stop.</li>
   <li>A record of what the agent did: for each step that changed something, the kind of step, the site's name, and the name of the button or field. It never holds page text, a full address, or what was typed. Each line is deleted after 30 days. Send /record in the chat to read it.</li>
   <li>How much of your allowance you used in the current 6 hours. It is stored under a hash of your chat's id and deleted after 2 days. Send /usage to see it as a share.</li>
   <li>Short-lived counters that stop repeated tries, deleted within 2 days.</li>
-  <li>A technical log, so that a fault can be found and fixed. A line holds a random id for you and for the piece of work, the kind of each step, counts and times, and for a step that failed one fixed reason such as a status number. It never holds what you wrote, what a page said, an address, a site's name or your name. Cloudflare keeps it for at most 7 days.</li>
+  <li>A technical log, so that a fault can be found and fixed. A line holds a random id for you and for the piece of work, the kind of each step, counts and times, and for a step that failed one fixed reason such as a status number, and for a file or a voice note only its size. It never holds what you wrote, what a page said, an address, a site's name or your name. Cloudflare keeps it for at most 7 days.</li>
 </ul>
 
 <h2>What else the server holds</h2>
