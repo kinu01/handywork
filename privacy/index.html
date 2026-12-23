@@ -20,7 +20,7 @@
 <body>
 <p class="top"><a href="../">Handywork</a></p>
 <h1>Handywork Privacy Policy</h1>
-<p>Effective date: 19 December 2026</p>
+<p>Effective date: 23 December 2026</p>
 <p>Handywork is a Chrome extension made by Emmanuel Shola. You write to it from a chat app (Telegram today), and an AI model works for you in your own Chrome on your laptop: it opens pages, reads them, clicks and types. It remembers your conversation with it, so you can continue the next day. This policy says what leaves your laptop, where it goes, what is kept and for how long, and what Handywork never does.</p>
 
 <h2>What leaves your laptop, and only while it works for you</h2>
@@ -53,15 +53,14 @@
 </ul>
 
 <h2>What the server remembers, until you erase it</h2>
-<p>Handywork has a memory, so that it is not a bot that forgets you. It has five parts:</p>
+<p>Handywork has a memory, so that it is not a bot that forgets you. It has four parts:</p>
 <ul>
   <li>Your conversation: what you wrote and what the agent answered. Only the recent part is kept word for word.</li>
   <li>A summary: when the conversation grows long, the older part is replaced by a short summary. The summary is written only from what you and the agent said. Page text is never put into it.</li>
-  <li>The sites you chose: the names of the sites where the agent may work without asking first.</li>
   <li>A list of the last 20 files of the conversation: for each one its number, name, kind and size, and the chat app's own id for it. The file itself is not kept here.</li>
   <li>Notes: short notes the agent writes about what mattered, such as what it did, on which page, what it found and what is still open. A note can hold a fact from a page where you are signed in, such as an amount or a date. A note that looks like it holds a password, a card number or a one-time code is refused. There are at most 200 notes.</li>
 </ul>
-<p>These five stay until you erase them. Send /memory to read the notes and delete one. Send /forget to erase the conversation, the summary, the list of files and every note. Once a month, if you wrote to Handywork in that month, it sends one short reminder that says how many notes it holds and how to erase them.</p>
+<p>These four stay until you erase them. Send /memory to read the notes and delete one. Send /forget to erase the conversation, the summary, the list of files and every note. Once a month, if you wrote to Handywork in that month, it sends one short reminder that says how many notes it holds and how to erase them.</p>
 
 <h2>What the server keeps for a short time</h2>
 <ul>
@@ -100,17 +99,14 @@
 </ul>
 
 <h2>Questions before risky steps</h2>
-<p>The agent works without asking on a site you chose. You choose a site by naming it ("open github" names github.com), by typing its address, or by answering yes when the agent asks about it. Handywork keeps the list of sites you chose until you remove one or erase everything. Send /memory to see the list, and /forget with a site's name to remove it.</p>
-<p>It still asks you in the chat, in plain words, in these cases:</p>
+<p>The agent opens, reads and types on any site the work needs, and it works in any open tab, without asking. It downloads a file when the work calls for it.</p>
+<p>It asks you in the chat, in plain words, in these cases:</p>
 <ul>
-  <li>Before it opens an address that carries extra details (a query, sign-in details, or a very long path) to a site you did not choose. A plain address on any site needs no question, and neither do search engines (Google, Bing, DuckDuckGo). It never downloads a file: the browser refuses every download while it works.</li>
-  <li>Before it types on a site you did not choose. It may follow a link to such a site and read it, as any search needs, but it types there only after your yes.</li>
-  <li>Before it presses a button whose name says it pays, buys, transfers money or deletes. It is asked once for each such button in a piece of work, and the page is looked at again before each press. When you asked for that very step in your own words, such as "delete that file", on a site you chose, it is not asked again. A link with such a name only opens a page, so it is not asked about.</li>
+  <li>Before it presses a button whose name says it pays, buys, transfers money or deletes. It is asked once for each such button in a piece of work, and the page is looked at again before each press. When you asked for that very step in your own words, such as "delete that file", it is not asked again. A link with such a name only opens a page, so it is not asked about.</li>
   <li>Before it presses a button that submits, sends, publishes, files or posts what it entered. It shows you the points it entered and a picture of the page, and waits for your yes. When you asked for that step yourself, such as "fill the form and submit it", it does not ask.</li>
-  <li>Before it works in one of your own open tabs, when that tab is on a site you did not choose.</li>
 </ul>
 <p>You answer in your own words. Only a clear yes runs the step. Anything else is taken as "not this step", and the agent follows what you wrote instead.</p>
-<p>These questions protect you from a page that tries to trick the model. They work by the name of the control, so a control that does harm under a mild name, such as "Continue" on a payment page, is not caught. They also do not protect you from a person who holds your unlocked phone: whoever can write in your chat can ask for work, read the notes and answer yes. Lock your phone, and send /unpair from any device if you lose your laptop.</p>
+<p>These questions protect you from a page that tries to trick the model into such a step. Nothing asks before the agent types on a site or opens an address, so do not ask for work on pages you do not trust while it holds something you could not accept being sent. The questions work by the name of the control, so a control that does harm under a mild name, such as "Continue" on a payment page, is not caught. They also do not protect you from a person who holds your unlocked phone: whoever can write in your chat can ask for work, read the notes and answer yes. Lock your phone, and send /unpair from any device if you lose your laptop.</p>
 <p>While it works, the chat shows one short line that says what it is doing, such as "Opening github.com" or "Reading github.com". The line uses fixed words and the site's name only, and it changes at most once every 15 seconds.</p>
 <p>When the chat app is too busy to take a message, the message waits in your own storage area on the server and is sent again. It waits for at most 1 hour and is then deleted.</p>
 
