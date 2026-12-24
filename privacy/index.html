@@ -36,11 +36,12 @@
 </ul>
 <p>Files on your laptop are out of reach unless you switch on "Allow access to file URLs" for Handywork in Chrome's extension settings. With that switch on, the agent can open a folder list, and the names in it are sent like page text. When it opens a file from your laptop in the tab, what that file shows is sent like any page. It can then give a file to a web page you are working on. That file goes from your laptop to that web page. It does not pass through the Handywork server.</p>
 <p>Handywork can make a PDF for you. It can be a report it wrote, or the page it is working on. Chrome on your laptop makes the file and sends it to the Handywork server, so that the agent can look at it before you get it. The PDF reaches your chat only when the agent sends it. The server deletes its copy when the PDF is sent, or when that piece of work ends.</p>
+<p>Handywork can make an Excel file for you. The server builds it from what the agent wrote, and the agent checks the finished file before you get it. The file reaches your chat only when the agent sends it. The server deletes its copy when the file is sent, or when that piece of work ends.</p>
 
 <h2>What you send in the chat</h2>
 <ul>
   <li>Your messages.</li>
-  <li>Files you send (photos, PDFs and other files). The chat app keeps them. The Handywork server fetches a file from the chat app when the work needs it. A photo, a PDF or a text file is sent to the AI model, so that it can read it. When you ask for a file to be attached on a website, your laptop gets it from the server and gives it to that page.</li>
+  <li>Files you send (photos, PDFs and other files). The chat app keeps them. The Handywork server fetches a file from the chat app when the work needs it. A photo, a PDF, a text file or an Excel file is sent to the AI model, so that it can read it. When you ask for a file to be attached on a website, your laptop gets it from the server and gives it to that page.</li>
   <li>Voice notes. The server fetches the voice note from the chat app and sends it to a speech model that Cloudflare runs (Whisper, on Cloudflare Workers AI), which turns it into text. The text is then handled like a message you typed. The Handywork server does not keep the audio.</li>
 </ul>
 <p>The hiding works by pattern. A page can still show or print a short secret in plain words, and no pattern can know that. Do not ask for work on a page that shows something you could not accept being sent.</p>
