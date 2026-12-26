@@ -50,6 +50,7 @@
 <ul>
   <li>The Handywork server, which runs on Cloudflare. Data travels encrypted (HTTPS and secure WebSocket). Cloudflare encrypts what it stores (AES-256). The list of accounts is stored in Western Europe. Your own storage area is created in a Cloudflare data centre near the place where you first connected, and it stays there.</li>
   <li>Your own chat in the chat app. When Handywork asks you whether it may press a button that pays, deletes or submits, it sends that question to your chat together with a picture of the page, so that you can see what the button will act on. The chat app keeps that picture as it keeps any message in your chat.</li>
+  <li>A picture of the page Handywork is working on, when you ask to see it or when Handywork asks you to confirm something. The picture goes to your Telegram chat and stays there like any other message. Handywork does not keep a copy.</li>
   <li>Anthropic's Claude API, which is the AI model. You can pick which Claude model works for you with /model. Each of them runs at Anthropic under the same terms. Your messages, the summary and the notes described below, and the page text and pictures above are sent to it so it can choose the next step. Anthropic's own pages say that it does not use API inputs and outputs to train its models by default, that it deletes them within 30 days, and that content flagged for breaking its usage policy can be kept for up to 2 years. Sources read on 2026-12-14: <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data</a> and <a href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training">https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training</a></li>
   <li>Your chat app, for the questions the agent asks you and its answers. Those messages are then kept by the chat app under its own terms.</li>
 </ul>
@@ -80,7 +81,7 @@
   <li>Your Telegram first name and username, the time you were last active, a short name for your browser such as "Chrome on Windows", and counts for each day: how many pieces of work started and how they ended, and which abilities were used, such as making a PDF. Handywork's maker uses this to see who uses the service and what fails. It never holds what you wrote, what a page said or which sites were worked on. The counts are kept for 180 days. All of it is deleted with your account.</li>
   <li>One address where Chrome on your laptop can be told that there is work to do. That signal is empty: it carries no text.</li>
   <li>A hash of a token that lets your laptop connect.</li>
-  <li>Your choice on keeping the laptop awake, and the model you picked with /model.</li>
+  <li>The model you picked with /model, the awake time you set with /awake until it ends, and the name of your laptop's time zone, such as Africa/Lagos, so that Handywork can tell you times on your own clock.</li>
   <li>No password, no cookie and no payment detail is ever stored, because none is ever read.</li>
 </ul>
 
@@ -119,7 +120,7 @@
   <li>Stop: send "stop" in the chat, press Stop in the extension, or cancel Chrome's "is debugging this browser" bar. Each one stops the work at once. Your conversation and notes stay.</li>
   <li>Erase the memory: /forget, as described above, or "Erase what it remembers" in the Handywork popup. A connected browser stays connected. A browser you disconnected from its own popup can still erase from that popup.</li>
   <li>See which browsers were connected: "Connection history" in the Handywork popup. The server keeps the last 20 connections: a short name such as "Chrome on Mac", when it connected, and when and how that ended. This list is deleted with your account.</li>
-  <li>Keep awake: on while it works, until you turn it off. Change it with /awake off or /awake on.</li>
+  <li>Keep awake: Handywork keeps your laptop awake while it works. Send /awake 5h to keep it awake for a set time, at most 24 hours, and /awake off to end that. The screen may still turn off.</li>
   <li>Disconnect: send /unpair in the chat, or press "Disconnect" in the Handywork popup. The browser stops taking work at once. Disconnecting does not erase what Handywork remembered, so you can connect again and continue.</li>
   <li>Delete everything: disconnect and erase the memory, in either order. When no browser is connected and nothing is remembered, the server deletes your account, your chat's id, the record of what the agent did, and everything else it kept about you, at once. One thing stays until it expires by itself: how much of your allowance you used, under the hash of your chat's id, so that deleting and joining again does not reset it.</li>
 </ul>
